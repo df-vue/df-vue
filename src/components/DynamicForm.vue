@@ -208,7 +208,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, defineEmits, defineProps, defineExpose } from 'vue';
-import { FormSchema, Field, Rule } from '../types/schema';
+import { FormSchema, Field, Rule, PermissionSpec } from '../types/schema';
 import { validateValue, validateForm } from '../utils/validation';
 import { hasPermission } from '../utils/permission';
 

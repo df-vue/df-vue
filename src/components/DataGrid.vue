@@ -408,8 +408,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, defineProps, defineEmits } from 'vue';
 import { DataProvider, ListQuery } from '../types/dataProvider';
-import { FormSchema } from '../types/schema';
-import { ResourcePermission } from '../types/permission';
+import { FormSchema, PermissionSpec } from '../types/schema';
 import { hasPermission } from '../utils/permission';
 import { exportToCsv as exportToCSV, importFromCsv } from '../utils/csv';
 import { setJSON, getJSON } from '../utils/storage';
@@ -424,7 +423,7 @@ interface Column {
   sortable?: boolean;
   filterable?: boolean;
   visible?: boolean;
-  permission?: ResourcePermission;
+  permission?: PermissionSpec;
 }
 
 const props = defineProps({
@@ -745,7 +744,7 @@ const handleCsvImport = async (event: Event) => {
     
     // Create batch actions for import
     const batchActions = importedData.map(record => ({
-      type: 'create',
+      type: 'create' as const,
       data: record
     }));
     

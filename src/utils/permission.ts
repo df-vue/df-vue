@@ -22,5 +22,5 @@ export function hasPermission(
   }
   
   // If permission is a function, execute it with the roles
-  return permission({ roles });
+  return permission(roles);
 }

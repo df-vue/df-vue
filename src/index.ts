@@ -21,9 +21,4 @@ export { hasPermission } from './utils/permission';
 export { validateForm, validateValue, isFormValid } from './utils/validation';
 export { getJSON, setJSON } from './utils/storage';
 
-// Default export
-export default {
-  DynamicForm,
-  DataGrid,
-  ColumnManager
-};
+// Note: default export removed to avoid TypeScript mixed export warnings (TS4082).

@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "vue": "^3.4.0",
-    "df-vue": "workspace:*"
+    "df-vue": "file:../../"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.0.0",

@@ -1,4 +1,5 @@
 import Papa from 'papaparse';
+import type { ParseResult } from 'papaparse';
 
 /**
  * Export data to a CSV file and trigger download
@@ -49,13 +50,13 @@ export function importFromCsv(file: File): Promise<any[]> {
     Papa.parse(file, {
       header: true,
       skipEmptyLines: true,
-      complete: (results) => {
+      complete: (results: ParseResult<any>) => {
         if (results.errors && results.errors.length > 0) {
           console.warn('CSV parsing errors:', results.errors);
         }
         resolve(results.data);
       },
-      error: (error) => {
+      error: (error: any) => {
         reject(error);
       }
     });
@@ -68,7 +69,7 @@ export function importFromCsv(file: File): Promise<any[]> {
  * @returns Array of objects
  */
 export function parseCsv(text: string): any[] {
-  const results = Papa.parse(text, {
+  const results: ParseResult<any> = Papa.parse(text, {
     header: true,
     skipEmptyLines: true
   });
